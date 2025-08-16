@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajak Nonton Bioskop 🎬</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #0d1117;
+      color: white;
+      text-align: center;
+    }
+    .card {
+      background: #161b22;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.1);
+      max-width: 400px;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    button {
+      background: #1f6feb;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #388bfd;
+    }
+    #jawaban {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #58a6ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Mau nonton Demon Slayer kapan nih? 🍿</h2>
+    <p>Pilih tanggal yang lu bisa san :</p>
+    <div>
+      <button onclick="pilihTanggal('21 Agustus')">21 Agustus</button>
+      <button onclick="pilihTanggal('22 Agustus')">22 Agustus</button>
+      <button onclick="pilihTanggal('24 Agustus')">24 Agustus</button>
+    </div>
+    <p id="jawaban"></p>
+  </div>
+
+  <script>
+    function pilihTanggal(tanggal) {
+      document.getElementById("jawaban").innerText = 
+        "Gas! 😍 kita nonton tanggal " + tanggal + " ya! SS ini kirim ke King Raul";
+    }
+  </script>
+</body>
+</html>
