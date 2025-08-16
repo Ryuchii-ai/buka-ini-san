@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ajak Nonton Bioskop 🎬</title>
+  <title>Hayu Nonton Bioskop 🎬</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -21,6 +21,7 @@
       border-radius: 20px;
       box-shadow: 0 0 15px rgba(255,255,255,0.1);
       max-width: 400px;
+      transition: all 0.5s ease;
     }
     h2 {
       margin-bottom: 20px;
@@ -38,8 +39,17 @@
     button:hover {
       background: #388bfd;
     }
-    #jawaban {
+    #pertanyaan, #pilihanTanggal, #pilihanWaktu, #jawaban {
+      display: none;
       margin-top: 20px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .show {
+      display: block !important;
+      opacity: 1 !important;
+    }
+    #jawaban {
       font-size: 18px;
       font-weight: bold;
       color: #58a6ff;
@@ -48,21 +58,57 @@
 </head>
 <body>
   <div class="card">
-    <h2>Mau nonton Demon Slayer kapan nih? 🍿</h2>
-    <p>Pilih tanggal yang lu bisa san :</p>
-    <div>
-      <button onclick="pilihTanggal('21 Agustus')">21 Agustus</button>
-      <button onclick="pilihTanggal('22 Agustus')">22 Agustus</button>
-      <button onclick="pilihTanggal('24 Agustus')">24 Agustus</button>
+    <h2>🎬  Mau nonton Demon Slayer kapan nih? 🎬</h2>
+    
+    <!-- Tombol mulai -->
+    <button id="btnMulai" onclick="mulai()">Mulai</button>
+    
+    <!-- Pertanyaan awal -->
+    <div id="pertanyaan">
+      <p>Lu bisa nya kapan san? 🍿</p>
+      <div id="pilihanTanggal">
+        <p>Pilih tanggal yang lu bisa san:</p>
+        <button onclick="pilihTanggal('21 Agustus')">21 Agustus</button>
+        <button onclick="pilihTanggal('22 Agustus')">22 Agustus</button>
+        <button onclick="pilihTanggal('24 Agustus')">24 Agustus</button>
+      </div>
     </div>
+    
+    <!-- Pilihan waktu setelah pilih tanggal -->
+    <div id="pilihanWaktu">
+      <p>Mau nonton siang atau malam?</p>
+      <button onclick="pilihWaktu('siang')">Siang 🌞</button>
+      <button onclick="pilihWaktu('malam')">Malam 🌙</button>
+    </div>
+    
+    <!-- Hasil jawaban akhir -->
     <p id="jawaban"></p>
   </div>
 
   <script>
+    let tanggalDipilih = "";
+
+    function mulai() {
+      document.getElementById("btnMulai").style.display = "none"; 
+      const pertanyaan = document.getElementById("pertanyaan");
+      pertanyaan.classList.add("show"); 
+      setTimeout(() => {
+        document.getElementById("pilihanTanggal").classList.add("show");
+      }, 500);
+    }
+
     function pilihTanggal(tanggal) {
-      document.getElementById("jawaban").innerText = 
-        "Gas! 😍 kita nonton tanggal " + tanggal + " ya! SS ini kirim ke King Raul";
+      tanggalDipilih = tanggal;
+      const pilihanWaktu = document.getElementById("pilihanWaktu");
+      pilihanWaktu.classList.add("show");
+    }
+
+    function pilihWaktu(waktu) {
+      const jawaban = document.getElementById("jawaban");
+      jawaban.innerText = "Asik! 😍 kita nonton tanggal " + tanggalDipilih + " pas " + waktu + " ya! ss ini kirim ke King Raul san";
+      jawaban.classList.add("show");
     }
   </script>
 </body>
 </html>
+
